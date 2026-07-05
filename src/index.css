@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid #6ee7b7; outline-offset: 3px; }
+
+.forest-glow {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.22), transparent 28%),
+    radial-gradient(circle at 15% 110%, rgba(132, 204, 22, 0.18), transparent 35%);
+}
+
+.range-slider {
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 999px;
+  background:
+    linear-gradient(to right, var(--range-color) 0 var(--range-progress), transparent var(--range-progress) 100%),
+    repeating-linear-gradient(to right, #e2e8f0 0 calc(20% - 2px), #fff calc(20% - 2px) 20%);
+}
+
+.slider-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.slider-scale span {
+  width: 20px;
+  text-align: center;
+}
+
+.slider-scale span:first-child { text-align: left; }
+.slider-scale span:last-child { text-align: right; }
+
+.scene-canvas {
+  border: 1px solid rgba(16, 185, 129, 0.12);
+  background: #d7f2ef;
+}
+
+.scene-canvas svg * {
+  transition: fill 240ms ease, opacity 240ms ease, transform 240ms ease, stroke 240ms ease;
+}
+
+.range-slider::-webkit-slider-thumb {
+  width: 19px;
+  height: 19px;
+  appearance: none;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--range-color);
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.25);
+}
+
+.range-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: var(--range-color);
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.25);
+}
+
+.step-number {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #047857;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+@media (max-width: 520px) {
+  .recharts-cartesian-axis-tick-value { font-size: 10px; }
+  .scene-canvas svg { min-height: 190px; object-fit: cover; }
+  .scene-canvas svg g[stroke="#334155"] { display: none; }
+}
